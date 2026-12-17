@@ -35,7 +35,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "gen:bank": "vite-node scripts/gen-bank.ts"
   },
   "dependencies": {
     "react": "^18.3.1",

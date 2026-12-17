@@ -6,8 +6,8 @@
 * **Portal**: https://github.com/ZoliQua/Arcade-Game-Center — arcade id **`sudoku`**; the same `src/` is mirrored into `Arcade-Game-Center/apps/sudoku/`.
 * **Stack**: React 18.3, Vite 5.4, TypeScript 5.6, CSS Modules on the shared arcade tokens. No other runtime dependencies.
 * **Package manager**: npm. **Node**: >=20.
-* **Scripts**: `dev`, `build` (`tsc -b && vite build`), `typecheck`, `lint`, `test` (Vitest, jsdom), `check` (lint → typecheck → test → build, same as CI).
-* **Engine** (`src/logic/`, pure, no React): `grid.ts` (`Grid` = 81 numbers, 0 empty; `Difficulty`; units, peers, `parseGrid`/`formatGrid`), `solver.ts` (`countSolutions`, `solve`: bitmask DFS, fewest-candidates cell first), `techniques.ts` (pencil-mark `Candidates`, `TECHNIQUES` easiest first — naked/hidden single, naked/hidden pair, pointing, box-line, naked/hidden triple, X-wing — `findStep`, `applyStep`).
+* **Scripts**: `dev`, `build` (`tsc -b && vite build`), `typecheck`, `lint`, `test` (Vitest, jsdom), `check` (lint → typecheck → test → build, same as CI), `gen:bank` (rewrites the hard/expert puzzle banks via vite-node, deterministic, ~40 s; not part of `check`).
+* **Engine** (`src/logic/`, pure, no React): `grid.ts` (`Grid` = 81 numbers, 0 empty; `Difficulty`; units, peers, `parseGrid`/`formatGrid`), `solver.ts` (`countSolutions`, `solve`: bitmask DFS, fewest-candidates cell first), `techniques.ts` (pencil-mark `Candidates`, `TECHNIQUES` easiest first — naked/hidden single, naked/hidden pair, pointing, box-line, naked/hidden triple, X-wing — `findStep`, `applyStep`), `grader.ts` (`grade`: easiest technique first, repeatedly; the grade is the hardest one needed, `expert` when they cannot finish, null unless unique), `generator.ts` (`generate(seed, difficulty)`: easy/medium live from a seeded full grid with mirrored removal, givens 36–46 / 30–35; hard/expert from `bank/*.json` by `seed mod 200`, givens 24–32 / 24–30), `rng.ts` (`seededRng`, mulberry32).
 * **Languages**: en / hu / de through the kit's `useMessages`. Never colour-only meaning.
 * **Communication**: respond to the user in **Hungarian** in chat, even though this file and the codebase are in English.
 
