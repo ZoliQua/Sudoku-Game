@@ -50,22 +50,34 @@ describe('Sudoku touch controls', () => {
     expect(cell(container, A).dataset.value).toBe('0');
   });
 
-  it('the note toggle stands in for N on a touch device', () => {
+  it('the note toggle works by touch and shows its state as text, not colour alone', () => {
     const { container } = started(true);
     tap(cell(container, A));
     const toggle = pad('Notes mode');
     expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(toggle.querySelector('[data-testid="notes-state"]')?.textContent).toBe('Off');
+    expect(toggle.dataset.active).toBeUndefined();
     tap(toggle);
     expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(toggle.querySelector('[data-testid="notes-state"]')?.textContent).toBe('On');
+    expect(toggle.dataset.active).toBe('true');
     tap(pad('Digit 2'));
     tap(pad('Digit 6'));
     expect(cell(container, A).dataset.notes).toBe('26');
     expect(cell(container, A).dataset.value).toBe('0');
   });
 
-  it('no note toggle on a mouse device, but the pad is still there', () => {
-    started(false);
-    expect(screen.queryByRole('button', { name: 'Notes mode' })).toBeNull();
+  it('the note toggle is on a mouse device too, and N and the button stay in step', () => {
+    const { container } = started(false);
+    act(() => void fireEvent.click(cell(container, A)));
+    const toggle = pad('Notes mode');
+    expect(toggle.getAttribute('aria-keyshortcuts')).toBe('N');
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    act(() => key('n'));
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(toggle.querySelector('[data-testid="notes-state"]')?.textContent).toBe('On');
+    act(() => void fireEvent.click(toggle));
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
     expect(pad('Digit 1')).toBeTruthy();
   });
 

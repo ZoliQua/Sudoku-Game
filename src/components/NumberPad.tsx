@@ -11,11 +11,11 @@ export type NumberPadProps = {
   noteMode: boolean;
   onDigit: (digit: number) => void;
   onErase: () => void;
-  /** Given on touch devices, where there is no N key. */
+  /** The notes toggle; N does the same from the keyboard. */
   onToggleNotes?: () => void;
 };
 
-/** Digits 1–9, Erase and (on touch) the notes toggle. Clickable on desktop too. */
+/** Digits 1–9, Erase and the notes toggle (on every device; its state shows as On / Off text, not only colour). */
 export function NumberPad({ counts, disabled, noteMode, onDigit, onErase, onToggleNotes }: NumberPadProps) {
   const t = useMessages(MESSAGES);
   return (
@@ -24,6 +24,7 @@ export function NumberPad({ counts, disabled, noteMode, onDigit, onErase, onTogg
         <button
           type="button"
           key={d}
+          data-digit={d}
           className={`arc-btn ${styles.padBtn}`}
           aria-label={t('padDigit', { d })}
           disabled={disabled || counts[d] >= 9}
@@ -41,11 +42,16 @@ export function NumberPad({ counts, disabled, noteMode, onDigit, onErase, onTogg
           type="button"
           className={`arc-btn ${styles.padBtn} ${styles.padWide}`}
           aria-pressed={noteMode}
+          aria-keyshortcuts="N"
+          data-active={noteMode ? 'true' : undefined}
           disabled={disabled}
           onClick={onToggleNotes}
         >
-          <span aria-hidden="true">✎ </span>
+          <span aria-hidden="true">{noteMode ? '✎✓ ' : '✎ '}</span>
           {t('padNotes')}
+          <span className={styles.padState} aria-hidden="true" data-testid="notes-state">
+            {t(noteMode ? 'padNotesOn' : 'padNotesOff')}
+          </span>
         </button>
       )}
     </div>

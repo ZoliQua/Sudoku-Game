@@ -1,0 +1,36 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-18
+
+First release.
+
+### Added
+- Engine: 9×9 grid model, a bitmask solver (`countSolutions`, `solve`), pencil-mark solving techniques (naked/hidden singles, naked/hidden
+  pairs, pointing, box-line, naked/hidden triples, X-wing), a grader that tries the easiest technique first (the level is the hardest one
+  needed) and a seeded generator. Easy and Medium are generated live, Hard and Expert come from a verified bank of 200 puzzles each
+  (`npm run gen:bank`). Every puzzle has exactly one solution.
+- Play state with digits, pencil notes, hints, a mistake check and undo: placing a digit clears it from the notes of its row, column and
+  box, and undo restores digits and notes exactly.
+- Scoring: base 500 / 1 000 / 2 000 / 4 000 by level × clamp(par time ÷ time, ¼, 1), minus 100 per mistake (check on) and 150 per hint;
+  capped at 4 000. An unsolved puzzle and Finish early score 0.
+- Autosave and resume (`arcade.session.sudoku`) with a strict validator; a solved puzzle is never restored. Setup is remembered in `sudoku.setup`.
+- UI: selectable grid with arrow-key movement, a label on every cell, a number pad and an always-visible **Notes mode** button (also **N**)
+  with an aria-pressed state, an On / Off tag and a ✓ icon. Selection, equal digits and wrong digits are marked by outline, underline,
+  strike-through and ⚠, never by colour alone.
+- **Rules** dialog (kit `RulesButton`): goal with a diagram of a row, a column and a box that all miss the same digit (follows dental mode),
+  how to play (keys or touch), the rules and levels, scoring with every number computed from the scoring helpers, dental mode and, on touch
+  screens, an *On mobile* section. Opening it pauses a live puzzle. **R** stays *New puzzle*.
+- **Finish early** (kit `FinishButton`), touch controls, full screen (kit `FullscreenButton` / `useImmersive`).
+- Dental mode (shared `arcade.dental`, toggle in the settings): a faint molar in every 3×3 box and where the box lines cross, a clinic-blue
+  grid; presentation only, the digits stay plain numbers (`data-dental="on"` on the grid).
+- Languages: English, Hungarian (Szudoku) and German (Sudoku); numbers follow the locale; switching mid-game keeps the puzzle.
+- `<SudokuDemo />` for the portal landing page: solves an easy puzzle by the singles techniques, one placement per 500 ms, showing the
+  notes briefly first; no input, no stats, no saves, frozen while inactive.
+- `README.md`, `README.hu.md`, `README.de.md`, community files and CI.
+

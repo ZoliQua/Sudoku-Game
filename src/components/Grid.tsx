@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
+import { useDental } from '../arcade';
 import styles from '../SudokuGame.module.css';
 import { boxOf, colOf, rowOf } from '../logic/grid';
+import { MolarLayer } from './MolarLayer';
 
 export type GridProps = {
   values: readonly number[];
@@ -21,9 +23,11 @@ export const noteDigits = (mask: number): string => NOTE_DIGITS.filter((d) => ma
 /**
  * The 9×9 grid. State is never colour alone: the selected cell has a thick outline (its row, column
  * and box a light shade), equal digits an underline bar, wrong digits a strike-through and ⚠.
+ * Dental mode only reskins it (molars behind the boxes, clinic palette); the digits stay plain text.
  */
 export function Grid({ values, puzzle, notes, selected, wrong, interactive, focusTick, label, describe, onSelect }: GridProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const [dental] = useDental();
   // Keyboard moves (not clicks) bring DOM focus along with the selection.
   useEffect(() => {
     if (focusTick > 0 && selected !== null) ref.current?.querySelector<HTMLElement>(`[data-cell="${selected}"]`)?.focus();
@@ -32,7 +36,7 @@ export function Grid({ values, puzzle, notes, selected, wrong, interactive, focu
   const digit = selected !== null ? values[selected] : 0;
   const tabCell = selected ?? 0;
   return (
-    <div ref={ref} className={styles.grid} role="group" aria-label={label}>
+    <div ref={ref} className={styles.grid} role="group" aria-label={label} data-dental={dental ? 'on' : undefined}>
       {values.map((v, c) => {
         const peer = selected !== null && c !== selected && (rowOf(c) === rowOf(selected) || colOf(c) === colOf(selected) || boxOf(c) === boxOf(selected));
         const given = puzzle[c] !== 0;
@@ -78,6 +82,7 @@ export function Grid({ values, puzzle, notes, selected, wrong, interactive, focu
           </button>
         );
       })}
+      {dental && <MolarLayer />}
     </div>
   );
 }

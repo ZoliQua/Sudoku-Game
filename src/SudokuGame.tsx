@@ -11,13 +11,13 @@ import {
   isKey,
   KeyHelp,
   readJSON,
+  RulesButton,
   SaveBadge,
   shouldIgnoreKey,
   StatPanel,
   TouchHelp,
   useArcadeRun,
   useImmersive,
-  useIsTouch,
   useKitMessages,
   useLang,
   useMessages,
@@ -29,6 +29,7 @@ import {
   type ArcadeStatus,
   type OverlayAction,
 } from './arcade';
+import { DentalToggle } from './components/DentalToggle';
 import { Grid, noteDigits } from './components/Grid';
 import { NumberPad } from './components/NumberPad';
 import { Setup } from './components/Setup';
@@ -38,6 +39,7 @@ import { DIFFICULTIES, type Difficulty } from './logic/grid';
 import { countDigit, hasProgress, initPlay, playReducer, wrongCells, type PlayState } from './logic/play';
 import { MAX_SCORE, sudokuScore } from './logic/scoring';
 import { fromSession, isSudokuSession, SESSION_SCHEMA, toSession, type SudokuSession } from './logic/session';
+import { useRulesSections } from './rules';
 import styles from './SudokuGame.module.css';
 
 const GAME = 'sudoku' as const;
@@ -90,7 +92,7 @@ export function SudokuGame(props: ArcadeGameProps = {}) {
   const t = useMessages(MESSAGES);
   const k = useKitMessages();
   const [lang] = useLang();
-  const touch = useIsTouch();
+  const rulesSections = useRulesSections();
   const num = useCallback((n: number) => formatNumber(n, lang), [lang]);
 
   const restoredEnv = useRestoredSession<SudokuSession>(GAME, SESSION_SCHEMA, isSudokuSession);
@@ -232,6 +234,11 @@ export function SudokuGame(props: ArcadeGameProps = {}) {
     setShowResult(true);
   }, []);
 
+  // Opening the rules pauses a live puzzle; closing them leaves it paused.
+  const onRulesOpen = useCallback((open: boolean) => {
+    if (open) setPhase((p) => (p === 'live' ? 'paused' : p));
+  }, []);
+
   const discardSave = useCallback(() => {
     clearSession(GAME);
     applyDifficulty(difficulty);
@@ -331,7 +338,7 @@ export function SudokuGame(props: ArcadeGameProps = {}) {
         if (a.interactive) e.preventDefault();
         a.erase();
       } else if (e.key === 'n' || e.key === 'N') {
-        a.toggleNotes();
+        if (a.interactive) a.toggleNotes();
       } else if (e.key === 'z' || e.key === 'Z') {
         a.undo();
       } else if (e.key === 'h' || e.key === 'H') {
@@ -484,7 +491,7 @@ export function SudokuGame(props: ArcadeGameProps = {}) {
             noteMode={noteMode}
             onDigit={enterDigit}
             onErase={erase}
-            onToggleNotes={touch ? toggleNotes : undefined}
+            onToggleNotes={toggleNotes}
           />
         </div>
 
@@ -505,6 +512,7 @@ export function SudokuGame(props: ArcadeGameProps = {}) {
               </button>
             </div>
             <div className={styles.tools}>
+              <RulesButton sections={rulesSections} gameId={GAME} onOpenChange={onRulesOpen} hotkey={false} />
               <button type="button" className="arc-btn" onClick={undo} disabled={!interactive || play.history.length === 0}>
                 {t('undo')}
               </button>
@@ -524,6 +532,13 @@ export function SudokuGame(props: ArcadeGameProps = {}) {
             <Setup difficulty={difficulty} mistakeCheck={mistakeCheck} onDifficulty={changeDifficulty} onMistakeCheck={changeMistakeCheck} />
             <p className={styles.note}>{t('checkMistakesNote')}</p>
             <p className={styles.note}>{t('noteScore', { max: num(MAX_SCORE) })}</p>
+          </section>
+
+          <section className="arc-panel">
+            <h2 className="arc-panel__title">{t('panelSettings')}</h2>
+            <div className={styles.settings}>
+              <DentalToggle />
+            </div>
           </section>
 
           <section className="arc-panel">

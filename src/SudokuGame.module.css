@@ -78,6 +78,7 @@
   border: 3px solid var(--thick);
   border-radius: 4px;
   background: var(--panel, #fff);
+  position: relative;
 }
 
 .cell {
@@ -215,7 +216,7 @@
   font-weight: 600;
 }
 
-.pad[data-notes='true'] .padBtn[aria-label^='Digit'] {
+.pad[data-notes='true'] .padBtn[data-digit] {
   font-style: italic;
   font-size: 15px;
 }
@@ -224,4 +225,115 @@
   .layout {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* The notes toggle: a pressed button shows a ✓ on its icon, the word On / Off and a heavy inset frame. */
+.padState {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.padBtn[data-active] {
+  box-shadow: inset 0 0 0 3px currentColor;
+}
+
+.padBtn[data-active] .padState {
+  border-color: transparent;
+  background: var(--accent-strong, #2a4cc0);
+  color: #fff;
+}
+
+/* ── Dental mode: a clinic-blue grid with molars; digits stay plain text ── */
+.grid[data-dental='on'] {
+  --line: #8fc3ca;
+  --thick: #1f6f7d;
+  --shade: rgba(61, 138, 150, 0.2);
+  isolation: isolate;
+  background: #eaf6f7;
+  color: #12343b;
+  border-radius: 10px;
+}
+
+.grid[data-dental='on'] .cell {
+  color: #12343b;
+}
+
+.grid[data-dental='on'] .notes {
+  color: #36646d;
+}
+
+.molars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  --arc-tooth-fill: #ffffff;
+  --arc-tooth-stroke: #3d8a96;
+  --arc-tooth-shine: transparent;
+}
+
+.molar {
+  display: grid;
+  place-items: center;
+  padding: 12%;
+  opacity: 0.75;
+}
+
+.molar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.joint {
+  position: absolute;
+  width: 7%;
+  height: 7%;
+  transform: translate(-50%, -50%);
+  opacity: 0.9;
+}
+
+.joint svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Landing-page demo ──────────────────────────────────────── */
+.demoGrid {
+  width: min(88%, 340px);
+  min-width: 0;
+  border-width: 2px;
+}
+
+.demoGrid .cell {
+  font-size: clamp(8px, 2.2vw, 16px);
+  cursor: default;
+}
+
+.demoGrid .notes {
+  font-size: clamp(4px, 0.9vw, 7px);
+}
+
+/* The digit placed last: a dashed frame and a heavier weight. */
+.cell[data-fresh] {
+  z-index: 2;
+  font-weight: 800;
+  outline: 3px dashed var(--thick);
+  outline-offset: -3px;
+}
+
+/* Erase takes four of the nine pad columns, the notes toggle (with its On / Off tag) the other five. */
+.padBtn[aria-pressed] {
+  grid-column: span 5;
+}
+
+.settings {
+  display: grid;
+  gap: 8px;
 }
