@@ -283,7 +283,11 @@
   display: grid;
   place-items: center;
   padding: 12%;
-  opacity: 0.75;
+}
+
+/* A hairline outline: the tooth is a watermark, never as heavy as a digit. */
+.molars svg path {
+  stroke-width: 1.2;
 }
 
 .molar svg {
@@ -296,7 +300,7 @@
   width: 7%;
   height: 7%;
   transform: translate(-50%, -50%);
-  opacity: 0.9;
+  opacity: 0.35;
 }
 
 .joint svg {

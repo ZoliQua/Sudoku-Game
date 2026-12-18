@@ -37,7 +37,7 @@ import { DIFFICULTY_KEY, MESSAGES } from './i18n';
 import { generate } from './logic/generator';
 import { DIFFICULTIES, type Difficulty } from './logic/grid';
 import { countDigit, hasProgress, initPlay, playReducer, wrongCells, type PlayState } from './logic/play';
-import { MAX_SCORE, sudokuScore } from './logic/scoring';
+import { HINT_PENALTY, MAX_SCORE, MISTAKE_PENALTY, sudokuScore } from './logic/scoring';
 import { fromSession, isSudokuSession, SESSION_SCHEMA, toSession, type SudokuSession } from './logic/session';
 import { useRulesSections } from './rules';
 import styles from './SudokuGame.module.css';
@@ -530,8 +530,8 @@ export function SudokuGame(props: ArcadeGameProps = {}) {
           <section className="arc-panel">
             <h2 className="arc-panel__title">{t('panelSetup')}</h2>
             <Setup difficulty={difficulty} mistakeCheck={mistakeCheck} onDifficulty={changeDifficulty} onMistakeCheck={changeMistakeCheck} />
-            <p className={styles.note}>{t('checkMistakesNote')}</p>
-            <p className={styles.note}>{t('noteScore', { max: num(MAX_SCORE) })}</p>
+            <p className={styles.note}>{t('checkMistakesNote', { mistake: num(MISTAKE_PENALTY) })}</p>
+            <p className={styles.note}>{t('noteScore', { max: num(MAX_SCORE), mistake: num(MISTAKE_PENALTY), hint: num(HINT_PENALTY) })}</p>
           </section>
 
           <section className="arc-panel">

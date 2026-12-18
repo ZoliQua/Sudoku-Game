@@ -1,6 +1,9 @@
 import { Molar } from '../arcade';
 import styles from '../SudokuGame.module.css';
 
+/** The big molars are a watermark: this faint, so digits, notes and the selection clearly dominate. */
+export const MOLAR_OPACITY = 0.12;
+
 /** The four places where the thick box lines cross. */
 const JOINTS: readonly (readonly [number, number])[] = [
   [1, 1],
@@ -18,7 +21,7 @@ export function MolarLayer() {
   return (
     <div className={styles.molars} aria-hidden="true" style={{ pointerEvents: 'none' }}>
       {Array.from({ length: 9 }, (_, b) => (
-        <span key={b} className={styles.molar} data-testid="sudoku-molar">
+        <span key={b} className={styles.molar} data-testid="sudoku-molar" style={{ opacity: MOLAR_OPACITY }}>
           <Molar size="100%" />
         </span>
       ))}

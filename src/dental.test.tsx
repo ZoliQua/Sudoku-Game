@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyDental, applyLang } from './arcade';
@@ -32,6 +33,16 @@ function started() {
 }
 
 describe('dental mode', () => {
+  it('draws the box molars as a faint hairline watermark, under the digits', () => {
+    applyDental(true);
+    render(<SudokuGame />);
+    for (const m of screen.getAllByTestId('sudoku-molar')) expect(Number(m.style.opacity)).toBeLessThanOrEqual(0.18);
+    for (const j of screen.getAllByTestId('sudoku-molar-joint')) expect(j.getAttribute('style')).toContain('left');
+    const css = readFileSync('src/SudokuGame.module.css', 'utf8');
+    expect(css).toMatch(/\.molars svg path\s*\{\s*stroke-width:\s*1(\.\d+)?;/);
+    expect(css).toMatch(/\.molars\s*\{[^}]*z-index:\s*-1/);
+  });
+
   it('marks the grid and puts a molar in every 3×3 box, behind the digits', () => {
     applyDental(true);
     const { container } = started();
