@@ -310,7 +310,10 @@
 
 /* ── Landing-page demo ──────────────────────────────────────── */
 .demoGrid {
-  width: min(88%, 340px);
+  /* The portal card is 16 : 10, so the square grid follows the card's height (like the Gomoku demo). */
+  width: auto;
+  height: 88%;
+  max-width: 92%;
   min-width: 0;
   border-width: 2px;
 }
