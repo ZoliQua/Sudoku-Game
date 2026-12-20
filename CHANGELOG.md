@@ -9,6 +9,11 @@ All notable changes to this project are documented here. The format follows
 ### Fixed
 - Landing-page demo: the grid follows the height of the portal's 16 : 10 card, so all nine rows show (it was cut off at
   the bottom).
+- A save holding a wrong digit that clashes with another digit is kept on reload (it was discarded, losing the puzzle).
+- Switching *Check mistakes* on mid-puzzle charges a mistake for every wrong digit already on the grid, each time it is
+  switched on (it used to mark them for free).
+- Ctrl/Cmd+Z typed in an editable element is left to that element; the generator speed test allows 1 s per puzzle on slow
+  runners; the note-digit helper lives in its own module (fast-refresh lint warning).
 
 ## [1.0.0] - 2026-12-18
 

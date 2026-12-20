@@ -140,7 +140,7 @@ Punkte = runden(Basis × klemmen(Richtzeit ÷ Zeit, ¼, 1)) − 100 × Fehler �
 | Schwer | 2 000 | 25 Min. | 500 |
 | Experte | 4 000 | 40 Min. | 1 000 |
 
-Fehler zählen nur bei aktiver *Fehler prüfen*. Vorzeitiges Beenden bringt 0 Punkte. Das arcade-weite Punktelimit für Sudoku ist 4 000 (ein fehlerfreier Experte).
+Fehler zählen nur bei aktiver *Fehler prüfen*; wer sie mitten im Rätsel einschaltet, zahlt für jede schon eingetragene falsche Ziffer 100 Punkte (bei jedem Einschalten erneut), so lässt sich ein Lauf nicht kostenlos bereinigen. Vorzeitiges Beenden bringt 0 Punkte. Das arcade-weite Punktelimit für Sudoku ist 4 000 (ein fehlerfreier Experte).
 **Beenden** schließt das Rätsel nach einer Rückfrage auf der Seite ab (Ergebnis `finished`); die Ergebniskarte zeigt *Vorzeitig beendet*, der Spielstand wird verworfen.
 
 Die Statistikleiste zeigt **Punkte**, **Bestwert**, **Fehler**, **Tipps** und **Zeit**. Jedes beendete Rätsel erfasst das Kit unter `arcade.stats.sudoku`.

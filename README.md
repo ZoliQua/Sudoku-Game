@@ -140,7 +140,7 @@ score = round(base × clamp(par ÷ time, ¼, 1)) − 100 × mistakes − 150 × 
 | Hard | 2 000 | 25 min | 500 |
 | Expert | 4 000 | 40 min | 1 000 |
 
-Mistakes count only while *Check mistakes* is on. Finishing early scores 0. The arcade-wide score cap for Sudoku is 4 000 (a perfect Expert).
+Mistakes count only while *Check mistakes* is on; switching it on mid-puzzle charges 100 points for every wrong digit already on the grid (again on each switch-on), so it cannot be used to clean up a run for free. Finishing early scores 0. The arcade-wide score cap for Sudoku is 4 000 (a perfect Expert).
 **Finish** ends the puzzle after an in-page confirm (outcome `finished`); the result card says *Finished early* and the save is dropped.
 
 The stat strip shows **Score**, **Best**, **Mistakes**, **Hints** and **Time**. Every finished puzzle is recorded by the kit under `arcade.stats.sudoku`.

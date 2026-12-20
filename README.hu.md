@@ -140,7 +140,7 @@ pont = kerekít(alap × korlát(célidő ÷ idő, ¼, 1)) − 100 × hiba − 15
 | Nehéz | 2 000 | 25 perc | 500 |
 | Mester | 4 000 | 40 perc | 1 000 |
 
-A hibák csak a bekapcsolt *Hibák ellenőrzése* mellett számítanak. Az idő előtti befejezés 0 pontot ér. A Szudoku arcade-szintű pontplafonja 4 000 (egy hibátlan Mester).
+A hibák csak a bekapcsolt *Hibák ellenőrzése* mellett számítanak; ha játék közben kapcsolod be, a rácson már ott lévő minden rossz szám 100 pontba kerül (minden bekapcsoláskor újra), így nem lehet vele ingyen kijavítani a megoldást. Az idő előtti befejezés 0 pontot ér. A Szudoku arcade-szintű pontplafonja 4 000 (egy hibátlan Mester).
 A **Befejezés** oldalon belüli megerősítés után zárja le a feladványt (`finished` kimenetel); az eredménykártya *Idő előtt befejezve* feliratot mutat, a mentés törlődik.
 
 A statisztikasáv mutatja: **Pont**, **Legjobb**, **Hibák**, **Segítségek**, **Idő**. Minden befejezett feladványt a készlet rögzít az `arcade.stats.sudoku` alatt.
