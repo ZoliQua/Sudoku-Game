@@ -37,7 +37,7 @@ import { Setup } from './components/Setup';
 import { DIFFICULTY_KEY, MESSAGES } from './i18n';
 import { generate } from './logic/generator';
 import { DIFFICULTIES, type Difficulty } from './logic/grid';
-import { countDigit, hasProgress, initPlay, playReducer, wrongCells, type PlayState } from './logic/play';
+import { countPlaced, hasProgress, initPlay, playReducer, wrongCells, type PlayState } from './logic/play';
 import { HINT_PENALTY, MAX_SCORE, MISTAKE_PENALTY, sudokuScore } from './logic/scoring';
 import { fromSession, isSudokuSession, SESSION_SCHEMA, toSession, type SudokuSession } from './logic/session';
 import { useRulesSections } from './rules';
@@ -162,7 +162,8 @@ export function SudokuGame(props: ArcadeGameProps = {}) {
   });
 
   const wrong = useMemo(() => new Set(play.mistakeCheck ? wrongCells(play) : []), [play]);
-  const counts = useMemo(() => Array.from({ length: 10 }, (_, d) => countDigit(play.values, d)), [play.values]);
+  // Only right copies count: a wrong ninth copy must not lock the digit the player still needs.
+  const counts = useMemo(() => Array.from({ length: 10 }, (_, d) => countPlaced(play, d)), [play]);
   const full = !play.solved && play.values.every((v) => v !== 0);
 
   // ── Run lifecycle ──────────────────────────────────────────
