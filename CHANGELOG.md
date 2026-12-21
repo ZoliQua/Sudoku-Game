@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-21
+
 ### Fixed
 - Landing-page demo: the grid follows the height of the portal's 16 : 10 card, so all nine rows show (it was cut off at
   the bottom).
@@ -14,6 +16,11 @@ All notable changes to this project are documented here. The format follows
   switched on (it used to mark them for free).
 - Ctrl/Cmd+Z typed in an editable element is left to that element; the generator speed test allows 1 s per puzzle on slow
   runners; the note-digit helper lives in its own module (fast-refresh lint warning).
+- A digit button is disabled only when all nine copies are in their right place: a wrong ninth copy no longer locks the
+  digit the player still needs; in notes mode no digit is ever disabled.
+- The overlay shortcuts (Start and Play again with Space, the confirm card with Enter) work after a mouse click on a
+  setup button or a grid cell: the card takes the key instead of the clicked control (Space no longer switches the
+  mistake check off). A control reached with the keyboard, or one inside the card, still answers the key itself.
 
 ## [1.0.0] - 2026-12-18
 
