@@ -5,7 +5,7 @@
 A type-safe Sudoku built with **React 18**, **Vite** and **TypeScript**: classic 9×9, four levels **graded by the human techniques a puzzle
 needs** (not by counting givens), pencil notes, a mistake check, hints and undo. Every puzzle has exactly one solution and can be solved
 by logic alone. The engine is a pure, fully tested module (solver, solving techniques, grader, generator). Runs on its own **and** as one of
-the eighteen games of **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)**.
+the twenty-one games of **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)**.
 
 [![CI](https://github.com/ZoliQua/Sudoku-Game/actions/workflows/ci.yml/badge.svg)](https://github.com/ZoliQua/Sudoku-Game/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-green)
@@ -56,6 +56,9 @@ Every game is a standalone repo that also plugs into the portal. They share one 
 | ♟️ Checkers | [Checkers-Game](https://github.com/ZoliQua/Checkers-Game) | Strategy |
 | 🔳 **Sudoku** (this repo) | [Sudoku-Game](https://github.com/ZoliQua/Sudoku-Game) | Logic |
 | 🖼️ Nonogram | [Nonogram-Game](https://github.com/ZoliQua/Nonogram-Game) | Logic |
+| 🌓 Reversi | [Reversi-Game](https://github.com/ZoliQua/Reversi-Game) | Strategy |
+| 🀫 Mahjong Solitaire | [Mahjong-Solitaire-Game](https://github.com/ZoliQua/Mahjong-Solitaire-Game) | Puzzle |
+| 🔤 Word Guess | [Word-Guess-Game](https://github.com/ZoliQua/Word-Guess-Game) | Word |
 
 ## ✨ Features
 

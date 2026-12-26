@@ -5,7 +5,7 @@
 Típusbiztos Szudoku **React 18**, **Vite** és **TypeScript** alapokon: klasszikus 9×9-es rács, négy szint, amelyet **a megoldáshoz szükséges
 emberi technikák** határoznak meg (nem a megadott számok száma), ceruzajegyzetek, hibaellenőrzés, segítség és visszavonás. Minden feladványnak
 pontosan egy megoldása van, és logikával megfejthető. A játékmotor tiszta, teljesen tesztelt modul (megoldó, technikák, értékelő, generátor).
-Önállóan is fut, **és** a **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)** tizennyolc játékának egyike.
+Önállóan is fut, **és** a **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)** huszonegy játékának egyike.
 
 [![CI](https://github.com/ZoliQua/Sudoku-Game/actions/workflows/ci.yml/badge.svg)](https://github.com/ZoliQua/Sudoku-Game/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-green)
@@ -56,6 +56,9 @@ Minden játék önálló repó, amely a portálba is beépül. A mellékelt [`sr
 | ♟️ Dáma | [Checkers-Game](https://github.com/ZoliQua/Checkers-Game) | Stratégia |
 | 🔳 **Szudoku** (ez a repó) | [Sudoku-Game](https://github.com/ZoliQua/Sudoku-Game) | Logikai |
 | 🖼️ Nonogram | [Nonogram-Game](https://github.com/ZoliQua/Nonogram-Game) | Logikai |
+| 🌓 Reversi | [Reversi-Game](https://github.com/ZoliQua/Reversi-Game) | Stratégia |
+| 🀫 Mahjong pasziánsz | [Mahjong-Solitaire-Game](https://github.com/ZoliQua/Mahjong-Solitaire-Game) | Logikai |
+| 🔤 Szókitaláló | [Word-Guess-Game](https://github.com/ZoliQua/Word-Guess-Game) | Szójáték |
 
 ## ✨ Funkciók
 
