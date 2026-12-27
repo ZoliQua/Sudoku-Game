@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-27
+
+### Fixed
+
+- Vendored kit (`src/arcade/`) updated: on phones (up to 640 px) a long stat label wraps to two lines and its column widens to
+  fit it, instead of being cut off with an ellipsis; the German “best” label is “Rekord” (“Bestwert” was cut off at 375 px).
+- Enter did not confirm “New puzzle?” when it was opened with the keyboard from a difficulty button: the focused button stayed
+  active and kept the key, so Enter only clicked it again. The difficulty buttons and the mistake check are now locked while
+  the card waits, like the New game button, and a disabled button passes the key on to the card.
+
 ## [1.0.3] - 2026-12-26
 
 ### Changed
