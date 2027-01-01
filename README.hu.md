@@ -5,7 +5,7 @@
 Típusbiztos Szudoku **React 18**, **Vite** és **TypeScript** alapokon: klasszikus 9×9-es rács, négy szint, amelyet **a megoldáshoz szükséges
 emberi technikák** határoznak meg (nem a megadott számok száma), ceruzajegyzetek, hibaellenőrzés, segítség és visszavonás. Minden feladványnak
 pontosan egy megoldása van, és logikával megfejthető. A játékmotor tiszta, teljesen tesztelt modul (megoldó, technikák, értékelő, generátor).
-Önállóan is fut, **és** a **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)** huszonegy játékának egyike.
+Önállóan is fut, **és** a **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)** huszonégy játékának egyike.
 
 [![CI](https://github.com/ZoliQua/Sudoku-Game/actions/workflows/ci.yml/badge.svg)](https://github.com/ZoliQua/Sudoku-Game/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-green)
@@ -59,6 +59,9 @@ Minden játék önálló repó, amely a portálba is beépül. A mellékelt [`sr
 | 🌓 Reversi | [Reversi-Game](https://github.com/ZoliQua/Reversi-Game) | Stratégia |
 | 🀫 Mahjong pasziánsz | [Mahjong-Solitaire-Game](https://github.com/ZoliQua/Mahjong-Solitaire-Game) | Logikai |
 | 🔤 Szókitaláló | [Word-Guess-Game](https://github.com/ZoliQua/Word-Guess-Game) | Szójáték |
+| ⭕ Malom | [Mill-Game](https://github.com/ZoliQua/Mill-Game) | Stratégia |
+| 🎲 Kockapóker | [Dice-Poker-Game](https://github.com/ZoliQua/Dice-Poker-Game) | Kocka |
+| 🚀 Rakétavédelem | [Missile-Defense-Game](https://github.com/ZoliQua/Missile-Defense-Game) | Lövöldözős |
 
 ## ✨ Funkciók
 

@@ -5,7 +5,7 @@
 Ein typsicheres Sudoku mit **React 18**, **Vite** und **TypeScript**: klassisches 9×9, vier Stufen, die sich nach **den menschlichen Techniken richten, die ein Rätsel
 verlangt** (nicht nach der Zahl der Vorgaben), Bleistiftnotizen, Fehlerprüfung, Tipps und Rückgängig. Jedes Rätsel hat genau eine Lösung und
 lässt sich logisch lösen. Die Engine ist ein reines, vollständig getestetes Modul (Löser, Techniken, Bewerter, Generator). Läuft eigenständig **und**
-als eines der einundzwanzig Spiele von **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)**.
+als eines der vierundzwanzig Spiele von **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)**.
 
 [![CI](https://github.com/ZoliQua/Sudoku-Game/actions/workflows/ci.yml/badge.svg)](https://github.com/ZoliQua/Sudoku-Game/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-green)
@@ -59,6 +59,9 @@ Jedes Spiel ist ein eigenständiges Repository, das sich auch in das Portal einf
 | 🌓 Reversi | [Reversi-Game](https://github.com/ZoliQua/Reversi-Game) | Strategie |
 | 🀫 Mahjong-Solitär | [Mahjong-Solitaire-Game](https://github.com/ZoliQua/Mahjong-Solitaire-Game) | Puzzle |
 | 🔤 Worträtsel | [Word-Guess-Game](https://github.com/ZoliQua/Word-Guess-Game) | Wortspiel |
+| ⭕ Mühle | [Mill-Game](https://github.com/ZoliQua/Mill-Game) | Strategie |
+| 🎲 Würfelpoker | [Dice-Poker-Game](https://github.com/ZoliQua/Dice-Poker-Game) | Würfel |
+| 🚀 Raketenabwehr | [Missile-Defense-Game](https://github.com/ZoliQua/Missile-Defense-Game) | Shooter |
 
 ## ✨ Funktionen
 
